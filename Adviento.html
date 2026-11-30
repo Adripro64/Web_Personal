@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La biblioteca de mi novia - Adviento 🌙✨</title>
+
+    <!-- IMPORTACIÓN DE FUENTES AESTHETIC E ICONOS -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* === VARIABLES DE COLOR: NOCHE A TURQUESA === */
+        :root {
+            --noche-profunda: #030613;
+            --azul-noche: #0a192f;
+            --turquesa-profundo: #005a70;
+            --turquesa-brillante: #00d2ff;
+            --turquesa-claro: #a8f0ff;
+            --blanco-cristal: rgba(255, 255, 255, 0.08);
+            --borde-cristal: rgba(0, 210, 255, 0.3);
+            --texto-claro: #f4f4f9;
+        }
+
+        /* --- BASE Y FONDO --- */
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif !important;
+            color: var(--texto-claro);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg,
+                var(--noche-profunda) 0%,
+                var(--azul-noche) 40%,
+                var(--turquesa-profundo) 55%,
+                var(--turquesa-brillante) 100%);
+            z-index: -2;
+        }
+
+        #contenido-protegido { display: none; flex: 1; }
+
+        .hoja {
+            position: fixed;
+            color: var(--turquesa-brillante);
+            font-size: 1.5rem;
+            animation: caer 10s linear infinite;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- MENÚ SUPERIOR (GLASSMORPHISM) --- */
+        .menu-superior {
+            background: rgba(3, 6, 19, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--texto-claro);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--borde-cristal);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+        .menu-superior .logo {
+            font-family: 'Caveat', cursive !important;
+            font-size: 32px;
+            color: var(--turquesa-claro);
+            text-shadow: 1px 1px 8px rgba(0, 210, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .menu-superior .logo:hover { color: var(--turquesa-brillante); }
+        .menu-superior ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+        .menu-superior a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+        .menu-superior a:hover { color: var(--turquesa-brillante); }
+
+        /* --- CABECERA Y TEXTOS --- */
+        h1 {
+            text-align: center;
+            font-family: 'Caveat', cursive !important;
+            font-size: clamp(40px, 8vw, 60px);
+            margin: 50px 0 20px 0;
+            color: var(--turquesa-claro);
+            text-shadow: 2px 2px 15px rgba(0, 210, 255, 0.6);
+            font-weight: 600;
+        }
+
+        .contenedor_0 {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background: var(--blanco-cristal);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid var(--borde-cristal);
+            font-size: 18px;
+            color: var(--texto-claro) !important;
+            line-height: 1.6;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .contenedor_0 p { margin: 0 0 10px; }
+        #estado-adviento { font-family: 'Caveat', cursive; font-size: 28px; color: var(--turquesa-claro); }
+
+        /* --- REJILLA DE PUERTAS (ESTILO POLAROID) --- */
+        .contenedor-puertas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            margin: 20px auto 60px;
+            width: 100%;
+            max-width: 1000px;
+            box-sizing: border-box;
+        }
+
+        .puerta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 140px;
+            height: 150px;
+            padding: 15px;
+            background: #ffffff;
+            color: #112240;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+            box-sizing: border-box;
+            font-family: 'Caveat', cursive;
+            --rot: -3deg;
+            transform: rotate(var(--rot));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .puerta:nth-child(even) { --rot: 4deg; }
+        .puerta:hover:not(.cerrada) { transform: scale(1.08) rotate(0deg); z-index: 10; box-shadow: 0 15px 30px rgba(0,0,0,0.6); }
+        .puerta:focus-visible { outline: 3px solid var(--turquesa-brillante); outline-offset: 4px; }
+
+        .puerta .num { font-size: 52px; font-weight: 600; line-height: 1; }
+        .puerta .pista { font-size: 20px; margin-top: 6px; color: var(--turquesa-profundo); }
+        .puerta .ico { font-size: 36px; line-height: 1; margin-bottom: 6px; }
+
+        .puerta.cerrada { background: rgba(255,255,255,0.3); color: rgba(17,34,64,0.75); cursor: not-allowed; box-shadow: none; }
+        .puerta.cerrada .ico { opacity: 0.8; font-size: 40px; }
+        .puerta.cerrada .num, .puerta.libre .num { font-size: 38px; }
+        .puerta.libre .ico { font-size: 40px; }
+        .puerta.sacudir { animation: sacudir 0.4s; }
+        @keyframes sacudir {
+            0%, 100% { transform: rotate(var(--rot)) translateX(0); }
+            25% { transform: rotate(var(--rot)) translateX(-6px); }
+            75% { transform: rotate(var(--rot)) translateX(6px); }
+        }
+        .aviso {
+            position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 20px);
+            max-width: 90%; padding: 14px 22px; border-radius: 20px; z-index: 2500;
+            background: rgba(3, 6, 19, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--borde-cristal); color: var(--texto-claro);
+            font-family: 'Caveat', cursive; font-size: 24px; text-align: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s;
+        }
+        .aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+        .puerta.hoy:not(.abierta) { animation: latido 3s infinite alternate; }
+        @keyframes latido {
+            0% { box-shadow: 0 5px 15px rgba(0, 210, 255, 0.2); }
+            100% { box-shadow: 0 0 30px 6px rgba(0, 210, 255, 0.8); }
+        }
+
+        /* --- MODAL DEL MENSAJE --- */
+        .modal-msg {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(3, 6, 19, 0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .nota {
+            background: #ffffff;
+            color: #112240;
+            max-width: 420px;
+            width: 100%;
+            padding: 30px 28px 26px;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            animation: zoomIn 0.3s ease;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+        .nota .foto {
+            display: block;
+            width: 100%;
+            max-height: 45vh;
+            object-fit: cover;
+            object-position: center 30%;
+            border-radius: 3px;
+            margin-bottom: 18px;
+            background: #eee;
+        }
+        .nota .foto[hidden] { display: none; }
+        .cerrar-msg {
+            position: fixed; top: 10px; right: 20px; z-index: 3001;
+            font-size: 40px; line-height: 1; color: #ffffff; background: none; border: none; cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .cerrar-msg:hover { color: var(--turquesa-brillante); }
+        .cerrar-msg:focus-visible { outline: 3px solid var(--turquesa-brillante); outline-offset: 3px; }
+        @keyframes zoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .nota .dia { font-size: 54px; line-height: 1; color: var(--turquesa-profundo); }
+        .nota .tipo { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; color: var(--turquesa-profundo); margin: 6px 0 14px; }
+        .nota .texto { font-size: 28px; line-height: 1.25; margin: 0 0 22px; }
+        .nota button {
+            font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px;
+            border: none; border-radius: 999px; padding: 10px 24px; cursor: pointer;
+            background: var(--turquesa-brillante); color: var(--noche-profunda);
+        }
+        .nota button:focus-visible { outline: 3px solid var(--noche-profunda); outline-offset: 3px; }
+
+        /* --- PANTALLA DE CONTRASEÑA --- */
+        .pantalla-clave { display: none; flex: 1; align-items: center; justify-content: center; padding: 20px; }
+        .caja-clave {
+            max-width: 420px; width: 100%; padding: 35px 30px; text-align: center;
+            background: var(--blanco-cristal); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--borde-cristal); border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3);
+        }
+        .caja-clave h2 { font-family: 'Caveat', cursive; font-size: 40px; color: var(--turquesa-claro); margin: 0 0 8px; text-shadow: 1px 1px 8px rgba(0,210,255,0.5); }
+        .caja-clave p { margin: 0 0 18px; line-height: 1.5; }
+        .caja-clave input {
+            width: 100%; box-sizing: border-box; padding: 12px 16px; margin-bottom: 14px;
+            font: inherit; font-size: 16px; text-align: center; color: var(--texto-claro);
+            background: rgba(3, 6, 19, 0.6); border: 1px solid var(--borde-cristal); border-radius: 999px;
+        }
+        .caja-clave input:focus { outline: 2px solid var(--turquesa-brillante); outline-offset: 2px; }
+        .caja-clave button {
+            font: inherit; font-weight: 700; border: none; border-radius: 999px; padding: 10px 28px; cursor: pointer;
+            background: var(--turquesa-brillante); color: var(--noche-profunda);
+        }
+        .caja-clave .error { min-height: 1.4em; margin: 12px 0 0; font-size: 15px; color: #ffd1d1; }
+
+        /* --- FOOTER --- */
+        footer { margin-top: auto; text-align: center; padding: 30px; font-size: 1.1rem; color: var(--texto-claro); }
+        footer i { color: var(--turquesa-brillante); margin: 0 5px; }
+
+        /* --- MENÚ CON 6 ENLACES: se compacta antes de apretarse --- */
+        @media (max-width: 1150px) {
+            .menu-superior { padding: 15px 24px; }
+            .menu-superior .logo { font-size: 26px; }
+            .menu-superior ul { gap: 16px; }
+            .menu-superior a { font-size: 14px; }
+        }
+        @media (max-width: 950px) {
+            .menu-superior { flex-direction: column; gap: 10px; }
+            .menu-superior ul { flex-wrap: wrap; justify-content: center; }
+        }
+
+        /* --- AJUSTE MÓVIL --- */
+        @media (max-width: 700px) {
+            .menu-superior { padding: 15px; flex-direction: column; gap: 12px; }
+            .menu-superior ul { justify-content: center; gap: 15px; }
+            .contenedor-puertas { gap: 20px; padding: 10px; }
+            .puerta { width: 42%; min-width: 130px; height: 140px; }
+            .nota .texto { font-size: 25px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hoja, .puerta.hoy:not(.abierta) { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <i class="fas fa-leaf hoja" style="left: 12%; animation-duration: 13s;"></i>
+    <i class="fas fa-leaf hoja" style="left: 48%; animation-duration: 17s; animation-delay: 2s;"></i>
+    <i class="fas fa-leaf hoja" style="left: 82%; animation-duration: 14s; animation-delay: 4s;"></i>
+
+    <div id="pantalla-clave" class="pantalla-clave">
+        <form class="caja-clave" id="form-clave">
+            <h2>Solo para ti 🔒</h2>
+            <p>Introduce la contraseña para abrir el calendario de adviento.</p>
+            <input type="password" id="campo-clave" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">
+            <button type="submit">Entrar 🤍</button>
+            <p class="error" id="error-clave" role="alert"></p>
+        </form>
+    </div>
+
+    <div id="contenido-protegido">
+        <!-- MENÚ SUPERIOR -->
+        <nav class="menu-superior">
+            <a href="index.html" class="logo">Biblioteca de Mi Novia 🌙</a>
+            <ul>
+                <li><a href="index.html">Página Principal</a></li>
+                <li><a href="Biblioteca_Tati_Pelis.html">Canciones</a></li>
+                <li><a href="Créditos.html">Créditos</a></li>
+                <li><a href="Corazao.html">Regalo</a></li>
+                <li><a href="Adviento.html">Adviento</a></li>
+            </ul>
+        </nav>
+
+        <h1>NUESTRO ADVIENTO 🎄</h1>
+
+        <div class="contenedor_0">
+            <p>24 puertitas, una por día, del 1 al 24 de diciembre. Cada una esconde un mensaje, un plan o una tontería para que sonrías.</p>
+            <p id="estado-adviento" aria-live="polite"></p>
+        </div>
+
+        <div id="contenedor-puertas" class="contenedor-puertas"></div>
+    </div>
+
+    <!-- MODAL DEL MENSAJE -->
+    <div id="modal-msg" class="modal-msg" role="dialog" aria-modal="true" aria-label="Mensaje del día">
+        <button type="button" class="cerrar-msg" aria-label="Cerrar" onclick="cerrarMensaje()">&times;</button>
+        <div class="nota">
+            <img id="m-foto" class="foto" alt="" hidden>
+            <div class="dia" id="m-dia"></div>
+            <div class="tipo" id="m-tipo"></div>
+            <p class="texto" id="m-texto"></p>
+            <button type="button" onclick="cerrarMensaje()">Cerrar 🤍</button>
+        </div>
+    </div>
+
+    <div id="aviso" class="aviso" role="status"></div>
+
+    <footer id="mi-footer" style="display: none;">
+        <p>Hecho con <i class="fas fa-heart"></i> por tu bollito de crema</p>
+    </footer>
+
+    <script>
+    // =====================================================
+    //  LOS 24 MENSAJES — EDÍTALOS A TU GUSTO
+    //  tipo: "m" = mensaje, "p" = plan, "r" = para reírse
+    //  Cada día es:  [tipo, "mensaje", "ruta de la foto (opcional)"]
+    //  Para ponerle foto a cualquier día, añade la ruta como tercer valor.
+    // =====================================================
+    const TIPOS = {
+        m: { icono: "💌", nombre: "Un mensaje para el amor de mi vida", pista: "Cariño" },
+        p: { icono: "🎁", nombre: "Un plan", pista: "Plan" },
+        r: { icono: "😂", nombre: "Para reírnos", pista: "Risas" }
+    };
+    const DIAS = [
+        // ▼ DÍA 1: cambia el mensaje por el tuyo y la ruta por tu foto (en la carpeta "archivos y fotos")
+        ["m", "Como día uno, quisiera empezar con esta foto, porque a esta foto le tengo muchisimo cariño, porque esta foto cada dia que la veo me recuerda lo mucho que me amas y lo mucho que te amo, porque esta foto cada que la veo me da fuerzas de hacer de todo, te quiero tati y gracias por darme tanto con tan poco.", "archivos y fotos/Foto_Dia_1_Calendario_Adviento.jpg"],
+        ["r", "Dato científico (inventado por mí): contigo el tiempo pasa el doble de rápido y el sofá es el doble de cómodo. Hoy toca peli bajo la manta."],
+        ["r", "Hoy me toca hacerte reír. Chiste malo, ahí va: ¿qué hace una abeja en el gimnasio? ¡Zum-ba! Puedes suspirar, pero sonríe."],
+        ["p", "Elige una canción y bailamos en el salón. Sin público, sin vergüenza y sin pisarnos (o pisándonos, da igual)."],
+        ["m", "Si tuviera que elegir entre mil planes, seguiría eligiendo cualquiera en el que estés tú."],
+        ["r", "Cupón de «hoy eliges tú la cena y yo no puedo quejarme». Válido solo hoy. Sí, hay letra pequeña."],
+        ["p", "Chocolate caliente para los dos y cada uno cuenta el mejor momento del año hasta ahora. Vale que salga yo, no me ofendo."],
+        ["m", "Gracias por aguantar mis manías, Tati. Sé que son muchas. Tú consigues que parezcan casi un encanto."],
+        ["r", "Cupón de «tengo siempre la razón»: canjeable una vez. Úsalo bien, que luego no hay devoluciones."],
+        ["p", "Nos hacemos una foto juntos, bien tonta y sin filtros. La guardamos para mirarla dentro de diez años."],
+        ["m", "Contigo lo normal se vuelve especial: un martes cualquiera, un café, un paseo corto."],
+        ["r", "Reto: escribe tres cosas que te enamoraron de mí. Y tres que te desesperan. Las segundas las leemos con mucho humor."],
+        ["p", "Cupón de masaje de diez minutos. Cronometrados con total rigor profesional."],
+        ["m", "Llevamos más de dos años y cada día tengo más claro que contigo me quedo."],
+        ["r", "Si fuera un villancico, sería uno de esos que se te pega en la cabeza y no hay manera de sacarlo. Ya sabes cuál."],
+        ["p", "Cada uno escribe una carta para el otro y las guardamos hasta la Navidad de 2027. Nos reiremos (y lloraremos un poquito)."],
+        ["m", "Me gusta que contigo no tenga que fingir nada. Ni siquiera cuando me pillas cantando en la ducha."],
+        ["r", "Cupón de «yo friego, tú descansas». Sin trampa y sin suspiros dramáticos. Bueno, uno pequeño sí."],
+        ["p", "Elige uno de tus libros favoritos y léeme una página en voz alta. Yo pongo la voz de cada personaje (muy mal)."],
+        ["m", "Si el amor fuera un regalo, tú serías el que no esperaba y el que más ilusión me hizo."],
+        ["r", "Aviso: faltan tres días y todavía no he envuelto nada. Fingiremos que lo tengo todo bajo control."],
+        ["p", "Noche de mantita, lucecitas y todo lo que nos apetezca picar. Móviles lejos, nosotros muy cerca."],
+        ["m", "Mañana es Nochebuena, pero quería decirte hoy que este año ha sido mejor porque estabas tú."],
+        ["m", "Feliz Navidad, Tati. El mejor regalo de este calendario eres tú. Y sí, queda uno más esperándote debajo del árbol. 🎄"]
+    ];
+    const ANIO = 2026;
+    // =====================================================
+
+    const contenido = document.getElementById('contenido-protegido');
+    const footer = document.getElementById('mi-footer');
+    const modal = document.getElementById('modal-msg');
+    const estado = document.getElementById('estado-adviento');
+    const CLAVE = "adviento-abiertas-" + ANIO;
+    // Para probarlo tú: añade #prueba al final de la dirección (Adviento.html#prueba)
+    const prueba = location.hash === "#prueba";
+    // Para probar un día concreto: Adviento.html#dia5 (simula que hoy es 5 de diciembre)
+    let SIM = null;
+    const mSim = location.hash.match(/^#dia(\d{1,2})$/);
+    if (mSim) SIM = Math.min(parseInt(mSim[1], 10), 25);
+    let abiertas = {};
+    try { abiertas = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) { abiertas = {}; }
+
+    // --- ACCESO ---
+    const passwordCorrecta = "1234"; // la misma que en el resto de páginas
+    let acceso = false;
+    try { acceso = sessionStorage.getItem('accesoPermitido') === 'true'; } catch (e) {}
+
+    function mostrarCalendario() {
+        document.getElementById('pantalla-clave').style.display = 'none';
+        contenido.style.display = 'block';
+        footer.style.display = 'block';
+        pintarPuertas();
+    }
+
+    if (acceso) {
+        mostrarCalendario();
+    } else {
+        document.getElementById('pantalla-clave').style.display = 'flex';
+        document.getElementById('form-clave').addEventListener('submit', e => {
+            e.preventDefault();
+            if (document.getElementById('campo-clave').value === passwordCorrecta) {
+                try { sessionStorage.setItem('accesoPermitido', 'true'); } catch (err) {}
+                mostrarCalendario();
+            } else {
+                document.getElementById('error-clave').textContent = 'Esa no es la contraseña. ¡Inténtalo otra vez! 🤍';
+            }
+        });
+    }
+    // --- FIN ACCESO ---
+
+    // Para probar un día concreto: Adviento.html#dia5 (simula que hoy es 5 de diciembre)
+    function ahoraSim() { return SIM === null ? new Date() : new Date(ANIO, 11, SIM, 12); }
+    function disponible(n) { return prueba || ahoraSim() >= new Date(ANIO, 11, n); }
+    function diaDeHoy() {
+        const h = ahoraSim();
+        return (h.getFullYear() === ANIO && h.getMonth() === 11) ? h.getDate() : 0;
+    }
+
+    function pintarPuertas() {
+        const cont = document.getElementById('contenedor-puertas');
+        cont.innerHTML = '';
+        const hoy = diaDeHoy();
+
+        DIAS.forEach((d, i) => {
+            const n = i + 1, t = TIPOS[d[0]];
+            const ok = disponible(n), vista = !!abiertas[n];
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'puerta' + (ok ? '' : ' cerrada') + (vista ? ' abierta' : (ok ? ' libre' : '')) + (n === hoy ? ' hoy' : '');
+            b.setAttribute('aria-label', 'Día ' + n + (ok ? '' : ' (todavía cerrada)'));
+            b.innerHTML = vista
+                ? '<span class="ico">' + t.icono + '</span><span class="num" style="font-size:38px">' + n + '</span><span class="pista">' + t.pista + '</span>'
+                : '<span class="ico">' + (ok ? '🔓' : '🔒') + '</span><span class="num">' + n + '</span>';
+            b.onclick = () => {
+                if (!ok) {
+                    const faltan = Math.ceil((new Date(ANIO, 11, n) - ahoraSim()) / 864e5);
+                    avisar('🔒 Se abre el ' + n + ' de diciembre (' + (faltan === 1 ? '¡mañana!' : 'faltan ' + faltan + ' días') + '). ¡Un poquito de paciencia!');
+                    b.classList.remove('sacudir'); void b.offsetWidth; b.classList.add('sacudir');
+                    return;
+                }
+                abrirMensaje(n);
+            };
+            cont.appendChild(b);
+        });
+
+        const ahora = ahoraSim(), inicio = new Date(ANIO, 11, 1);
+        if (prueba) estado.textContent = 'Modo prueba: todas las puertas están abiertas.';
+        else if (ahora < inicio) estado.textContent = (() => { const f = Math.ceil((inicio - ahora) / 864e5); return 'Empieza el 1 de diciembre. ' + (f === 1 ? 'Falta 1 día' : 'Faltan ' + f + ' días') + '.'; })();
+        else if (hoy && hoy <= 24) estado.textContent = 'Hoy es ' + hoy + ' de diciembre: ya puedes abrir el día ' + hoy + '.';
+        else estado.textContent = 'Ya están todas abiertas. Gracias por este mes tan bonito 🤍';
+    }
+
+    let temporizadorAviso;
+    function avisar(txt) {
+        const a = document.getElementById('aviso');
+        a.textContent = txt;
+        a.classList.add('visible');
+        clearTimeout(temporizadorAviso);
+        temporizadorAviso = setTimeout(() => a.classList.remove('visible'), 3200);
+    }
+
+    function abrirMensaje(n) {
+        const d = DIAS[n - 1], t = TIPOS[d[0]];
+        document.getElementById('m-dia').textContent = n;
+        document.getElementById('m-tipo').textContent = t.nombre;
+        document.getElementById('m-texto').textContent = d[1];
+        const foto = document.getElementById('m-foto');
+        if (d[2]) {
+            foto.onerror = () => { foto.hidden = true; }; // si la ruta no existe, no se ve un icono roto
+            foto.alt = 'Foto del día ' + n;
+            foto.src = d[2];
+            foto.hidden = false;
+        } else {
+            foto.hidden = true;
+            foto.removeAttribute('src');
+        }
+        if (!prueba) {
+            abiertas[n] = 1;
+            try { localStorage.setItem(CLAVE, JSON.stringify(abiertas)); } catch (e) {}
+        }
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarMensaje() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        pintarPuertas();
+    }
+
+    modal.addEventListener('click', e => { if (e.target === modal) cerrarMensaje(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.style.display === 'flex') cerrarMensaje(); });
+    </script>
+</body>
+</html>
