@@ -498,7 +498,16 @@
         document.getElementById('m-texto').textContent = d[1];
         const foto = document.getElementById('m-foto');
         if (d[2]) {
-            foto.onerror = () => { foto.hidden = true; }; // si la ruta no existe, no se ve un icono roto
+            delete foto.dataset.alt;
+            foto.onerror = () => {
+                // Si no la encuentra, prueba una vez con la extensión en mayúsculas/minúsculas (.jpg <-> .JPG)
+                if (!foto.dataset.alt) {
+                    foto.dataset.alt = '1';
+                    foto.src = d[2].replace(/\.(jpe?g|png|webp)$/i, m => m === m.toLowerCase() ? m.toUpperCase() : m.toLowerCase());
+                } else {
+                    foto.hidden = true; // si tampoco existe, no se ve un icono roto
+                }
+            };
             foto.alt = 'Foto del día ' + n;
             foto.src = d[2];
             foto.hidden = false;
