@@ -231,6 +231,8 @@
             background: #eee;
         }
         .nota .foto[hidden] { display: none; }
+        .nota .foto.cargando { min-height: 220px; animation: parpadeo 1.2s ease-in-out infinite alternate; }
+        @keyframes parpadeo { from { opacity: 0.55; } to { opacity: 1; } }
         .cerrar-msg {
             position: fixed; top: 10px; right: 20px; z-index: 3001;
             font-size: 40px; line-height: 1; color: #ffffff; background: none; border: none; cursor: pointer;
@@ -422,6 +424,11 @@
         contenido.style.display = 'block';
         footer.style.display = 'block';
         pintarPuertas();
+        precargarFotos();
+    }
+
+    function precargarFotos() {
+        DIAS.forEach((d, i) => { if (d[2] && disponible(i + 1)) new Image().src = d[2]; });
     }
 
     if (acceso) {
@@ -499,19 +506,25 @@
         const foto = document.getElementById('m-foto');
         if (d[2]) {
             delete foto.dataset.alt;
+            foto.classList.add('cargando');
+            foto.onload = () => foto.classList.remove('cargando');
             foto.onerror = () => {
                 // Si no la encuentra, prueba una vez con la extensión en mayúsculas/minúsculas (.jpg <-> .JPG)
                 if (!foto.dataset.alt) {
                     foto.dataset.alt = '1';
                     foto.src = d[2].replace(/\.(jpe?g|png|webp)$/i, m => m === m.toLowerCase() ? m.toUpperCase() : m.toLowerCase());
                 } else {
+                    foto.classList.remove('cargando');
                     foto.hidden = true; // si tampoco existe, no se ve un icono roto
+                    console.warn('No se encontró la foto del día ' + n + ': ' + d[2]);
                 }
             };
             foto.alt = 'Foto del día ' + n;
+            foto.removeAttribute('src');
             foto.src = d[2];
             foto.hidden = false;
         } else {
+            foto.classList.remove('cargando');
             foto.hidden = true;
             foto.removeAttribute('src');
         }
